@@ -2,6 +2,7 @@ import { Routes, Route, NavLink } from 'react-router-dom'
 import About from './pages/About'
 import Home from './pages/Home'
 import Prodotti from './pages/Prodotti'
+import DettagliProdotto from './pages/DettagliProdotto'
 import Errore from './pages/Error'
 import './App.css'
 
@@ -19,6 +20,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/prodotti" element={<Prodotti />} />
+        <Route path="/prodotti/:id" element={<DettagliProdotto />} />
         <Route path="*" element={<Errore />} />
       </Routes>
     </div>
