@@ -1,13 +1,15 @@
-import { useRouteError } from "react-router"
-import Navbar from "../components/Navbar"
-export default function Error() {
+import { Link } from 'react-router-dom'
+
+function Errore() {
     return (
-        <>
-            <Navbar />
-            <div className="app-container">
-                <h2>Error</h2>
-                <p>{useRouteError().message}</p>
-            </div>
-        </>
+        <div >
+            <h2>404 - Pagina non trovata!</h2>
+            <p>La pagina che stai cercando non esiste o è stata spostata.</p>
+            <Link to="/" >
+                Torna alla Home
+            </Link>
+        </div>
     )
 }
+
+export default Errore
