@@ -3,38 +3,32 @@ import { useParams, useNavigate } from 'react-router-dom'
 
 function DettagliProdotto() {
 
-    const { id } = useParams()
     const navigate = useNavigate()
-    const [product, setProduct] = useState(null)
-
-
+    const { id } = useParams()
     const url = `https://fakestoreapi.com/products/${id}`
 
-    useEffect(() => {
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("chiamata non ok")
-                }
-                return response.json()
-            })
-            .then(data => {
-                console.log(data)
-                setProduct(data)
-            })
-            .catch(error => {
-                console.error('Errore nel recupero del prodotto:', error)
-                navigate('/')
-            })
-    }, [id])
+
+    const [product, setProduct] = useState({})
 
 
-    if (!product) {
-        return <p>Caricamento in corso...</p>
-    }
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) { throw new Error("chiamata non ok") }
+            return response.json()
+        })
+        .then(data => {
+            console.log(data)
+            setProduct(data)
+        })
+        .catch(error => {
+            console.error('Errore nel recupero del prodotto:')
+            navigate('/')
+        })
 
     return (
         <div id="dettagliprodotto">
+
             <div className="detail-container">
                 <img
                     src={product.image}
