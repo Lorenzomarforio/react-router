@@ -1,0 +1,15 @@
+<header>
+        <Navbar />
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/prodotti" element={<Prodotti />} />
+          <Route path="/prodotti/:id" element={<DettagliProdotto />} />
+          <Route path="*" element={<Errore />} />
+        </Routes>
+      </main>
+      <footer>
+        <Footer />
+      </footer>

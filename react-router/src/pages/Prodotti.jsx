@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { usePrice } from "../context/PriceContext"
 function Prodotti() {
     return (
         <div>

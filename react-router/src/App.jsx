@@ -1,32 +1,33 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar' // 1. Importi la Navbar
 import About from './pages/About'
 import Home from './pages/Home'
 import Prodotti from './pages/Prodotti'
 import DettagliProdotto from './pages/DettagliProdotto'
 import Errore from './pages/Error'
+import DefaultLayout from './layout/DefaultLayout'
 import './App.css'
-import Footer from './pages/Footer'
+import FullPageLayout from './layout/FullPageLayout'
+import { PriceProvider } from './context/PriceContext'
+
+
 function App() {
   return (
-    <div className="app-container">
-      <header>
-        <Navbar />
-      </header>
-      <main>
-        <Routes>
+    <PriceProvider>
+      <Routes>
+        <Route element={<DefaultLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/prodotti" element={<Prodotti />} />
           <Route path="/prodotti/:id" element={<DettagliProdotto />} />
-          <Route path="*" element={<Errore />} />
-        </Routes>
-      </main>
-      <footer>
-        <Footer />
-      </footer>
-    </div>
+
+
+          <Route element={<FullPageLayout />}>
+            <Route path="*" element={<Errore />} />
+          </Route>
+
+        </Route>
+      </Routes>
+    </PriceProvider>
   )
 }
-
 export default App
