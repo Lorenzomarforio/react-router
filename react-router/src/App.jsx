@@ -10,6 +10,7 @@ import FullPageLayout from './layout/FullPageLayout'
 import { PriceProvider } from './context/PriceContext'
 
 
+
 function App() {
   return (
     <PriceProvider>
@@ -27,6 +28,7 @@ function App() {
 
         </Route>
       </Routes>
+
     </PriceProvider>
   )
 }

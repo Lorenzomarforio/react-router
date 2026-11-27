@@ -1,11 +1,12 @@
 import { createContext, useContext, useState } from "react";
 
-// Creo il contesto, sopra invece lo importo
+
+// Creo il contesto, sopra invece lo importo. Da slide Pricecontext è Countcontext
 const PriceContext = createContext();
 
-// Definisco il PriceProvider che sfrutta all'interno il provider del contesto
+// Definisco il PriceProvider che sfrutta all'interno il provider del contesto. Priceprovider sarebbe   Counterprovider
 function PriceProvider({ children }) {
-  // Aggiungo gli state
+  // Aggiungo gli state. lowprice e setlowprice sono count e setcount
   const [lowPrice, setLowPrice] = useState(false);
 
   return (
@@ -16,8 +17,9 @@ function PriceProvider({ children }) {
 }
 
 // Definisco un hook per usare il contesto
-function usePrice() {
+function useLowPrice() {
   return useContext(PriceContext);
+  return context
 }
 
-export { PriceProvider, usePrice };
+export { PriceProvider, useLowPrice };

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useLowPrice } from '../context/PriceContext'
 
 function DettagliProdotto() {
 
@@ -9,22 +10,28 @@ function DettagliProdotto() {
 
 
     const [product, setProduct] = useState({})
+    const { lowPrice } = useLowPrice()
+    useEffect(() => {
+        console.log('lowPrice', lowPrice)
+    }, [lowPrice])
 
 
 
-    fetch(url)
-        .then(response => {
-            if (!response.ok) { throw new Error("chiamata non ok") }
-            return response.json()
-        })
-        .then(data => {
-            console.log(data)
-            setProduct(data)
-        })
-        .catch(error => {
-            console.error('Errore nel recupero del prodotto:')
-            navigate('/')
-        })
+    useEffect(() => {
+        fetch(url)
+            .then(response => {
+                if (!response.ok) { throw new Error("chiamata non ok") }
+                return response.json()
+            })
+            .then(data => {
+                console.log(data)
+                setProduct(data)
+            })
+            .catch(error => {
+                console.error('Errore nel recupero del prodotto:')
+                navigate('/')
+            })
+    }, [url, navigate])
 
     return (
         <div id="dettagliprodotto">
